@@ -51,6 +51,29 @@ regression tests. The existing web startup lock is still unresolved; browser/dev
 and live transcription validation remain outstanding. See [browser voice](docs/web-voice-recording.md). See [runtime verification](docs/runtime-baseline.md)
 for coverage and remaining limits.
 
+## Content Discovery & WebView Feed Service
+
+`lib/contentFeedService.ts` provides a typed, provider-agnostic discovery feed and discussion interaction layer across mobile, embedded WebView, tablet, and desktop web clients. It validates cursor pagination (`1..50` items), deduplicates page rows, computes responsive layout metadata (`resolveViewportProfile`), and checks comment/reaction payloads before persisting through an injected `FeedStoreClient`.
+
+```ts
+import { fetchDiscoveryFeed, submitContentInteraction } from './lib/contentFeedService';
+
+const page = await fetchDiscoveryFeed(storeClient, {
+  platform: 'webview',
+  widthPx: 390,
+  trade: 'electrical',
+  limit: 20,
+});
+
+const receipt = await submitContentInteraction(storeClient, {
+  userId: 'user-1',
+  itemId: page.items[0].id,
+  kind: 'upvote',
+});
+```
+
+Limits: this module expects an injected `FeedStoreClient` adapter and validates request/response contracts in application code; server-side row-level security policies, Redis caching, and notification fan-out are outside this module.
+
 ## Documentation
 
 - [Offline queue semantics and regression coverage](tests/README.md)
