@@ -74,6 +74,16 @@ const receipt = await submitContentInteraction(storeClient, {
 
 Limits: this module expects an injected `FeedStoreClient` adapter and validates request/response contracts in application code; server-side row-level security policies, Redis caching, and notification fan-out are outside this module.
 
+## Native Swift & Kotlin Parity Gate
+
+`lib/nativeParityGate.ts` verifies React Native -> native Swift/Kotlin surface migrations against a `16.0 ms` frame stability budget, device-tier cold-start ceilings (`low_end_android`: `1200 ms`), scroll-stall counts, state-transition parity, and mandatory human-reviewer sign-off on AI-translated surfaces (`4 -> 0` frames over `16.0 ms`, `p95` `29.8 ms -> 15.9 ms` across baseline vs native fixture traces).
+
+```sh
+npx jest __tests__/lib/nativeParityGate.test.ts
+```
+
+Limits: evaluates offline profiler telemetry traces and state contracts in TypeScript; executing native Xcode (`XCTest`) or Android Gradle instrumentation suites on physical devices is not covered yet.
+
 ## Documentation
 
 - [Offline queue semantics and regression coverage](tests/README.md)
