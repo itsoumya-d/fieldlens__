@@ -84,6 +84,33 @@ npx jest __tests__/lib/nativeParityGate.test.ts
 
 Limits: evaluates offline profiler telemetry traces and state contracts in TypeScript; executing native Xcode (`XCTest`) or Android Gradle instrumentation suites on physical devices is not covered yet.
 
+## AI Assessment Verify-and-Repair Loop
+
+`lib/assessmentVerifyRepair.ts` scores AI inspection payloads (`0..100`) against `lib/rubric.json`, repairs deterministic format/missing-field/bounds defects across up to 3 JSONL-ledgered rounds (`verifyAssessment`, `repairAssessment`), and leaves non-mechanical judgment faults untouched for human review (`0 / 6 -> 6 / 6` tests passing, broken fixture score `30 -> 100`).
+
+| Check (`lib/rubric.json`) | Weight | Mechanical | Rule |
+| --- | ---: | :---: | --- |
+| `result_enum_format` | 20 | yes | Lowercase valid enum (`correct`, `warning`, `error`, `unclear`) |
+| `details_array_trimmed` | 20 | yes | Non-empty array of trimmed strings |
+| `confidence_bounds` | 15 | yes | Finite confidence score in `[0, 1]` |
+| `code_reference_format` | 15 | yes | `null` or trimmed uppercase code section |
+| `diagnostic_message_present` | 15 | no | Non-empty summary (`>= 5` chars); escalated if blank |
+| `actionable_recommendation_present` | 15 | no | Concrete next-step text (`>= 5` chars); escalated if blank |
+
+```ts
+import { repairAssessment, verifyAssessment } from './lib/assessmentVerifyRepair';
+
+const before = verifyAssessment({ result: ' WARN ', message: 'Drain slope low', details: 'Check 2% grade;', codeReference: 'none', recommendation: 'Adjust hanger spacing.', confidence: 1.4 });
+const repaired = repairAssessment({ result: ' WARN ', message: 'Drain slope low', details: 'Check 2% grade;', codeReference: 'none', recommendation: 'Adjust hanger spacing.', confidence: 1.4 });
+console.log(before.score, repaired.finalScore, repaired.rounds); // 30 -> 100 in 1 round
+```
+
+```sh
+npx jest __tests__/lib/assessmentVerifyRepair.test.ts
+```
+
+Limits: verifies schema structure and deterministic formatting/bounds rather than calling live vision models to author missing diagnostic findings or domain safety recommendations.
+
 ## Documentation
 
 - [Offline queue semantics and regression coverage](tests/README.md)

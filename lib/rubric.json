@@ -1,0 +1,42 @@
+{
+  "version": "1.0.0",
+  "threshold": 80,
+  "checks": [
+    {
+      "id": "result_enum_format",
+      "description": "Assessment result is lowercase valid enum: correct, warning, error, or unclear",
+      "weight": 20,
+      "mechanical": true
+    },
+    {
+      "id": "details_array_trimmed",
+      "description": "Details is a non-empty array of trimmed strings with no empty items",
+      "weight": 20,
+      "mechanical": true
+    },
+    {
+      "id": "confidence_bounds",
+      "description": "Confidence score exists and is a finite number in [0, 1]",
+      "weight": 15,
+      "mechanical": true
+    },
+    {
+      "id": "code_reference_format",
+      "description": "Code reference is null or trimmed standard identifier (never placeholder 'N/A' or 'none')",
+      "weight": 15,
+      "mechanical": true
+    },
+    {
+      "id": "diagnostic_message_present",
+      "description": "Summary diagnostic message is non-empty meaningful text (>= 5 chars)",
+      "weight": 15,
+      "mechanical": false
+    },
+    {
+      "id": "actionable_recommendation_present",
+      "description": "Concrete next-step recommendation is present and non-empty",
+      "weight": 15,
+      "mechanical": false
+    }
+  ]
+}
