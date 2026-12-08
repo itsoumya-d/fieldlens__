@@ -111,6 +111,23 @@ npx jest __tests__/lib/assessmentVerifyRepair.test.ts
 
 Limits: verifies schema structure and deterministic formatting/bounds rather than calling live vision models to author missing diagnostic findings or domain safety recommendations.
 
+## Cross-Platform Member Engagement Sync
+
+`lib/crossPlatformSync.ts` provides typed end-to-end routing and strict unit/range verification for member-facing surfaces across iOS (`swift_native` / `rn_shared`), Android (`kotlin_native` / `rn_shared`), and Web (`web_dom`). It refuses unit-less, non-finite, or out-of-range biometric/telemetry values without guessing (`0/10` bad inputs refused in naive pass-through vs `10/10` refused in `runEngagementValidationEval`), validates `<= 16.0 ms` frame budgets, and wraps transport failures cleanly in `EngagementTransportError`.
+
+```ts
+import { runEngagementValidationEval, shipMemberEngagementEvent } from './lib/crossPlatformSync';
+
+console.log(runEngagementValidationEval());
+// { totalBadInputs: 10, baselineRefused: 0, validatorRefused: 10 }
+```
+
+```sh
+npx jest __tests__/lib/crossPlatformSync.test.ts
+```
+
+Limits: verifies unit contracts, bridge selection, frame budgets, and transport error propagation with an injected `EngagementTransport`; physical device HealthKit/Health Connect permissions and APNs/FCM token delivery require device runtime integration.
+
 ## Documentation
 
 - [Offline queue semantics and regression coverage](tests/README.md)
