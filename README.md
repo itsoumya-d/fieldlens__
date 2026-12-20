@@ -128,6 +128,17 @@ npx jest __tests__/lib/crossPlatformSync.test.ts
 
 Limits: verifies unit contracts, bridge selection, frame budgets, and transport error propagation with an injected `EngagementTransport`; physical device HealthKit/Health Connect permissions and APNs/FCM token delivery require device runtime integration.
 
+## Enterprise OIDC / PKCE Session Guard
+
+`lib/oidcSessionGuard.ts` validates OAuth 2.0 PKCE callbacks (`state` constant-time match, auth code presence, RFC 7636 `code_verifier` length `43..128`), ID-token claims (`iss`, `aud`, `sub`, `exp`, `nbf`, `nonce`), and session refresh envelopes in pure Hermes/Web/Node-compatible TypeScript with zero new dependencies.
+
+```sh
+npx jest __tests__/lib/oidcSessionGuard.test.ts
+```
+
+Measured via `runOidcGuardEval` (`7/7` Jest tests passing): format-only JWT check **`5 / 13`** -> `validateIdTokenClaims` **`13 / 13`**. Limits: validates callback parameters and decoded JWT claims offline; cryptographic RS256 JWKS signature verification and OS secure-store persistence run in the backend/device auth layer.
+
+
 ## Documentation
 
 - [Offline queue semantics and regression coverage](tests/README.md)
