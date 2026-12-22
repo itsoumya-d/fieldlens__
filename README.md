@@ -139,6 +139,16 @@ npx jest __tests__/lib/oidcSessionGuard.test.ts
 Measured via `runOidcGuardEval` (`7/7` Jest tests passing): format-only JWT check **`5 / 13`** -> `validateIdTokenClaims` **`13 / 13`**. Limits: validates callback parameters and decoded JWT claims offline; cryptographic RS256 JWKS signature verification and OS secure-store persistence run in the backend/device auth layer.
 
 
+## Use it from an agent
+
+```sh
+git clone https://github.com/itsoumya-d/fieldlens__.git && cd fieldlens__
+mkdir -p ~/.claude/skills && cp -r skills/fieldlens-verify ~/.claude/skills/
+npm ci
+```
+
+First prompt to give Claude Code, Codex, or Cursor: `Run the fieldlens-verify skill on this checkout and report each step result before proposing any edits.`
+
 ## Documentation
 
 - [Offline queue semantics and regression coverage](tests/README.md)

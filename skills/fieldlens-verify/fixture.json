@@ -1,0 +1,39 @@
+{
+  "version": "1.0.0",
+  "requiredSkillCommands": [
+    "node --version && npm --version",
+    "npm run typecheck",
+    "npm run test:offline",
+    "npm run test:voice",
+    "npx jest --runInBand __tests__/lib/assessmentVerifyRepair.test.ts __tests__/lib/fieldlensSkill.test.ts",
+    "npx expo install --check"
+  ],
+  "repairable": {
+    "input": {
+      "result": " WARN ",
+      "message": "Drain slope low",
+      "details": "Check 2% grade;",
+      "codeReference": "none",
+      "recommendation": "Adjust hanger spacing.",
+      "confidence": 1.4
+    },
+    "expectedScoreBefore": 30,
+    "expectedScoreAfter": 100,
+    "expectedRounds": 1
+  },
+  "escalated": {
+    "input": {
+      "result": "error",
+      "message": "",
+      "details": ["Missing ground wire"],
+      "codeReference": "NEC 250.4",
+      "recommendation": "",
+      "confidence": 0.9
+    },
+    "expectedPassed": false,
+    "expectedUnresolved": [
+      "diagnostic_message_present",
+      "actionable_recommendation_present"
+    ]
+  }
+}
