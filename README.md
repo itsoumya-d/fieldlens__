@@ -139,6 +139,16 @@ npx jest __tests__/lib/oidcSessionGuard.test.ts
 Measured via `runOidcGuardEval` (`7/7` Jest tests passing): format-only JWT check **`5 / 13`** -> `validateIdTokenClaims` **`13 / 13`**. Limits: validates callback parameters and decoded JWT claims offline; cryptographic RS256 JWKS signature verification and OS secure-store persistence run in the backend/device auth layer.
 
 
+## Weekly Store Release & Rollout Gate
+
+`lib/releaseReadinessGate.ts` gates weekly iOS and Android React Native store releases on semver validity, build-number monotonicity, signing state, bundle size, cold-start time, 60fps `p95FrameTimeMs` budget (`16.67 ms`), crash-free rate (`>= 0.995`), ANR rate (`<= 0.004`), and optional `telemetryProbe` input (`ship` / `hold` / `halt` with staged rollout progression and coded `ReleaseGateError` errors).
+
+```sh
+npx jest __tests__/lib/releaseReadinessGate.test.ts
+```
+
+Measured via `runReleaseGateEval()` (`7/7` Jest tests passing): build-number-only baseline **`5 / 12`** -> `evaluateStoreRelease` **`12 / 12`**. Limits: validates declarative release snapshots and injected `telemetryProbe` callbacks offline; store-review submission, signing keystores, and live Sentry/Play Console polling run in CI/release tooling.
+
 ## Use it from an agent
 
 ```sh
